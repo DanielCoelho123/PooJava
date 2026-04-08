@@ -12,4 +12,8 @@ public class Carro {
         System.out.println("Ano: " + ano);
         System.out.println("Preço: R$ " + preco);
     }
+
+    int idadeDoCarro() {
+        return 2026 - ano;
+    }
 }

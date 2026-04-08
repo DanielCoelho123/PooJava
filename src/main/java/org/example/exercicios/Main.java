@@ -15,7 +15,9 @@ public class Main {
         c2.preco = 87000.0;
 
         c1.exibir();
+        System.out.println("Idade: " + c1.idadeDoCarro() + " anos");
         System.out.println("---");
         c2.exibir();
+        System.out.println("Idade: " + c2.idadeDoCarro() + " anos");
     }
 }
