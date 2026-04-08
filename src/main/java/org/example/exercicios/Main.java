@@ -1,77 +1,104 @@
 package org.example.exercicios;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
+    static ArrayList<Carro> carros = new ArrayList<>();
+    static ArrayList<Cliente> clientes = new ArrayList<>();
+    static Scanner scanner = new Scanner(System.in);
+
     public static void main(String[] args) {
-        ArrayList<Carro> carros = new ArrayList<>();
+        int opcao;
+        do {
+            System.out.println("\n=== MENU PRINCIPAL ===");
+            System.out.println("1 - Cadastrar carro");
+            System.out.println("2 - Listar carros");
+            System.out.println("3 - Cadastrar cliente");
+            System.out.println("4 - Listar clientes");
+            System.out.println("5 - Aplicar desconto em carro");
+            System.out.println("0 - Sair");
+            System.out.print("Escolha: ");
+            opcao = scanner.nextInt();
+            scanner.nextLine();
 
-        carros.add(new Carro("Toyota", "Corolla", 2020, 95000.0));
-        carros.add(new Carro("Honda", "Civic", 2019, 87000.0));
-        carros.add(new Carro());
-
-        for (Carro c : carros) {
-            c.exibir();
-            System.out.println("Idade: " + c.idadeDoCarro() + " anos");
-            System.out.println("---");
-        }
+            switch (opcao) {
+                case 1 -> cadastrarCarro();
+                case 2 -> listarCarros();
+                case 3 -> cadastrarCliente();
+                case 4 -> listarClientes();
+                case 5 -> aplicarDesconto();
+                case 0 -> System.out.println("Encerrando...");
+                default -> System.out.println("Opção inválida.");
+            }
+        } while (opcao != 0);
 
         Carro.imprimirTotal();
-        System.out.println("Ano do primeiro carro da história: " + Carro.ANO_PRIMEIRO_CARRO);
-
-        // Exercicio 10: escopo de variaveis
-        // Variavel local — existe apenas dentro do bloco abaixo
-        {
-            int velocidade = 120;
-            System.out.println("Velocidade (variavel local no bloco): " + velocidade);
-        }
-        // System.out.println(velocidade); // erro de compilacao: variavel fora de escopo
-
-        // Variavel local no metodo
-        String cor = "Vermelho";
-        System.out.println("Cor (variavel local do metodo): " + cor);
-
-        // Exercicio 11: primitivos sao passados por valor
-        int km = 50000;
-        dobrarValor(km);
-        System.out.println("km apos chamada ao metodo (nao muda): " + km);
-
-        // Exercicio 12
-        Carro meuCarro = new Carro("Fiat", "Uno", 2010, 30000.0);
-        System.out.println("Preco antes do desconto: R$ " + meuCarro.getPreco());
-        aplicarDesconto(meuCarro, 10); // 10% de desconto
-        System.out.println("Preco apos desconto (objeto alterado via referencia): R$ " + meuCarro.getPreco());
-
-        // Exercicio 13: stack e heap — variavel na stack aponta para objeto no heap
-        Carro a = new Carro("VW", "Gol", 2018, 55000.0); // 'a' na stack, objeto no heap
-        Carro b = a; // 'b' aponta para o MESMO objeto no heap
-        b.setPreco(60000.0);
-        System.out.println("Preco via 'a' (mesmo objeto que 'b'): R$ " + a.getPreco()); // 60000
-
-        Carro c = null; // referencia nula — nao aponta para nenhum objeto no heap
-        System.out.println("Referencia nula: " + c);
-        if (c == null) {
-            System.out.println("'c' e null — nao ha objeto no heap para este ponteiro");
-        }
-
-        // Exercicio 14: Cliente com 3 construtores
-        Cliente cli1 = new Cliente();
-        Cliente cli2 = new Cliente("Ana Lima", "123.456.789-00");
-        Cliente cli3 = new Cliente("Bruno Silva", "987.654.321-00", "(11) 99999-8888");
-
-        cli1.exibir(); System.out.println("---");
-        cli2.exibir(); System.out.println("---");
-        cli3.exibir();
     }
 
-    static void dobrarValor(int valor) {
-        valor = valor * 2;
-        System.out.println("Dentro do metodo, valor dobrado: " + valor);
+    static void cadastrarCarro() {
+        System.out.print("Marca: ");
+        String marca = scanner.nextLine();
+        System.out.print("Modelo: ");
+        String modelo = scanner.nextLine();
+        System.out.print("Ano: ");
+        int ano = scanner.nextInt();
+        System.out.print("Preço: ");
+        double preco = scanner.nextDouble();
+        scanner.nextLine();
+        carros.add(new Carro(marca, modelo, ano, preco));
+        System.out.println("Carro cadastrado!");
     }
 
-    // Exercicio 12: objetos sao passados por referencia (heap)
-    static void aplicarDesconto(Carro carro, double percentual) {
-        double novoPreco = carro.getPreco() * (1 - percentual / 100);
-        carro.setPreco(novoPreco);
+    static void listarCarros() {
+        if (carros.isEmpty()) {
+            System.out.println("Nenhum carro cadastrado.");
+            return;
+        }
+        for (int i = 0; i < carros.size(); i++) {
+            System.out.println("\n[" + i + "]");
+            carros.get(i).exibir();
+            System.out.println("Idade: " + carros.get(i).idadeDoCarro() + " anos");
+        }
+    }
+
+    static void cadastrarCliente() {
+        System.out.print("Nome: ");
+        String nome = scanner.nextLine();
+        System.out.print("CPF: ");
+        String cpf = scanner.nextLine();
+        System.out.print("Telefone: ");
+        String telefone = scanner.nextLine();
+        clientes.add(new Cliente(nome, cpf, telefone));
+        System.out.println("Cliente cadastrado!");
+    }
+
+    static void listarClientes() {
+        if (clientes.isEmpty()) {
+            System.out.println("Nenhum cliente cadastrado.");
+            return;
+        }
+        for (Cliente cl : clientes) {
+            System.out.println("---");
+            cl.exibir();
+        }
+    }
+
+    static void aplicarDesconto() {
+        listarCarros();
+        if (carros.isEmpty()) return;
+        System.out.print("Índice do carro: ");
+        int idx = scanner.nextInt();
+        System.out.print("Desconto (%): ");
+        double desconto = scanner.nextDouble();
+        scanner.nextLine();
+        if (idx >= 0 && idx < carros.size()) {
+            Carro c = carros.get(idx);
+            double novoPreco = c.getPreco() * (1 - desconto / 100);
+            c.setPreco(novoPreco);
+            System.out.printf("Novo preço: R$ %.2f%n", novoPreco);
+        } else {
+            System.out.println("Índice inválido.");
+        }
     }
 }
