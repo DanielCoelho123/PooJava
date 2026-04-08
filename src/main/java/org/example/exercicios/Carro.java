@@ -41,6 +41,10 @@ public class Carro {
     public double getPreco() { return preco; }
     public void setPreco(double preco) { this.preco = preco; }
 
+    public static void imprimirTotal() {
+        System.out.println("Total de carros instanciados: " + totalCarros);
+    }
+
     public void exibir() {
         System.out.println("Marca: " + marca);
         System.out.println("Modelo: " + modelo);
