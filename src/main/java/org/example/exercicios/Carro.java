@@ -5,12 +5,14 @@ public class Carro {
     private String modelo;
     private int ano;
     private double preco;
+    static int totalCarros = 0;
 
     public Carro() {
         this.marca = "Desconhecido";
         this.modelo = "Desconhecido";
         this.ano = 2000;
         this.preco = 0.0;
+        totalCarros++;
     }
 
     public Carro(String marca, String modelo, int ano, double preco) {
@@ -18,6 +20,7 @@ public class Carro {
         this.modelo = modelo;
         setAno(ano);
         this.preco = preco;
+        totalCarros++;
     }
 
     public String getMarca() { return marca; }

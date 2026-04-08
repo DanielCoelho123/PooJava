@@ -15,5 +15,7 @@ public class Main {
             System.out.println("Idade: " + c.idadeDoCarro() + " anos");
             System.out.println("---");
         }
+
+        System.out.println("Total de carros criados: " + Carro.totalCarros);
     }
 }
