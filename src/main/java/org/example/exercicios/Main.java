@@ -53,6 +53,15 @@ public class Main {
         if (c == null) {
             System.out.println("'c' e null — nao ha objeto no heap para este ponteiro");
         }
+
+        // Exercicio 14: Cliente com 3 construtores
+        Cliente cli1 = new Cliente();
+        Cliente cli2 = new Cliente("Ana Lima", "123.456.789-00");
+        Cliente cli3 = new Cliente("Bruno Silva", "987.654.321-00", "(11) 99999-8888");
+
+        cli1.exibir(); System.out.println("---");
+        cli2.exibir(); System.out.println("---");
+        cli3.exibir();
     }
 
     static void dobrarValor(int valor) {
