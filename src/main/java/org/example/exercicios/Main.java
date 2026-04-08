@@ -35,10 +35,22 @@ public class Main {
         int km = 50000;
         dobrarValor(km);
         System.out.println("km apos chamada ao metodo (nao muda): " + km);
+
+        // Exercicio 12
+        Carro meuCarro = new Carro("Fiat", "Uno", 2010, 30000.0);
+        System.out.println("Preco antes do desconto: R$ " + meuCarro.getPreco());
+        aplicarDesconto(meuCarro, 10); // 10% de desconto
+        System.out.println("Preco apos desconto (objeto alterado via referencia): R$ " + meuCarro.getPreco());
     }
 
     static void dobrarValor(int valor) {
         valor = valor * 2;
         System.out.println("Dentro do metodo, valor dobrado: " + valor);
+    }
+
+    // Exercicio 12: objetos sao passados por referencia (heap)
+    static void aplicarDesconto(Carro carro, double percentual) {
+        double novoPreco = carro.getPreco() * (1 - percentual / 100);
+        carro.setPreco(novoPreco);
     }
 }
