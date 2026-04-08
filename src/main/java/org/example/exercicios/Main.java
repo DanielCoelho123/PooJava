@@ -8,7 +8,7 @@ public class Main {
 
         carros.add(new Carro("Toyota", "Corolla", 2020, 95000.0));
         carros.add(new Carro("Honda", "Civic", 2019, 87000.0));
-        carros.add(new Carro("Ford", "Ka", 2015, 42000.0));
+        carros.add(new Carro()); // construtor sem argumentos
 
         for (Carro c : carros) {
             c.exibir();

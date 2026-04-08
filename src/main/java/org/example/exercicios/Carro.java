@@ -6,6 +6,13 @@ public class Carro {
     private int ano;
     private double preco;
 
+    public Carro() {
+        this.marca = "Desconhecido";
+        this.modelo = "Desconhecido";
+        this.ano = 2000;
+        this.preco = 0.0;
+    }
+
     public Carro(String marca, String modelo, int ano, double preco) {
         this.marca = marca;
         this.modelo = modelo;
