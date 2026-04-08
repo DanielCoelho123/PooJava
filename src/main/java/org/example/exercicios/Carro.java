@@ -6,6 +6,7 @@ public class Carro {
     private int ano;
     private double preco;
     static int totalCarros = 0;
+    static final int ANO_PRIMEIRO_CARRO = 1886;
 
     public Carro() {
         this.marca = "Desconhecido";
@@ -31,7 +32,7 @@ public class Carro {
 
     public int getAno() { return ano; }
     public void setAno(int ano) {
-        if (ano >= 1886 && ano <= 2026) {
+        if (ano >= ANO_PRIMEIRO_CARRO && ano <= 2026) {
             this.ano = ano;
         } else {
             System.out.println("Ano inválido: " + ano + ". Deve estar entre 1886 e 2026.");

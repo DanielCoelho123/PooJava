@@ -17,5 +17,6 @@ public class Main {
         }
 
         Carro.imprimirTotal();
+        System.out.println("Ano do primeiro carro da história: " + Carro.ANO_PRIMEIRO_CARRO);
     }
 }
