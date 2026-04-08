@@ -41,6 +41,18 @@ public class Main {
         System.out.println("Preco antes do desconto: R$ " + meuCarro.getPreco());
         aplicarDesconto(meuCarro, 10); // 10% de desconto
         System.out.println("Preco apos desconto (objeto alterado via referencia): R$ " + meuCarro.getPreco());
+
+        // Exercicio 13: stack e heap — variavel na stack aponta para objeto no heap
+        Carro a = new Carro("VW", "Gol", 2018, 55000.0); // 'a' na stack, objeto no heap
+        Carro b = a; // 'b' aponta para o MESMO objeto no heap
+        b.setPreco(60000.0);
+        System.out.println("Preco via 'a' (mesmo objeto que 'b'): R$ " + a.getPreco()); // 60000
+
+        Carro c = null; // referencia nula — nao aponta para nenhum objeto no heap
+        System.out.println("Referencia nula: " + c);
+        if (c == null) {
+            System.out.println("'c' e null — nao ha objeto no heap para este ponteiro");
+        }
     }
 
     static void dobrarValor(int valor) {
