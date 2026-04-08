@@ -30,5 +30,15 @@ public class Main {
         // Variavel local no metodo
         String cor = "Vermelho";
         System.out.println("Cor (variavel local do metodo): " + cor);
+
+        // Exercicio 11: primitivos sao passados por valor
+        int km = 50000;
+        dobrarValor(km);
+        System.out.println("km apos chamada ao metodo (nao muda): " + km);
+    }
+
+    static void dobrarValor(int valor) {
+        valor = valor * 2;
+        System.out.println("Dentro do metodo, valor dobrado: " + valor);
     }
 }
